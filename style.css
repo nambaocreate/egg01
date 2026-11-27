@@ -24,7 +24,7 @@ a { color: inherit; text-decoration: none; }
 .wrap { padding: 0 var(--gutter) var(--section); }
 
 /* Hero */
-.hero .media { margin: 0; }
+.hero .media { margin: 0; border-radius: 0; }
 .hero img { height: 100vh; max-height: 1483px; object-fit: cover; }
 
 /* Title */
@@ -43,8 +43,19 @@ a { color: inherit; text-decoration: none; }
 
 /* Chapters */
 .chapter { padding-top: var(--section); }
-.chapter > .media { margin-top: clamp(20px, 3.33vw, 64px); }
-.chapter > .media + .media { margin-top: var(--gap); }
+.chapter > .row + * { margin-top: clamp(20px, 3.33vw, 64px); }
+.chapter > * + .fig, .chapter > * + .flow, .chapter > * + .strip { margin-top: clamp(20px, 3.33vw, 64px); }
+.media { border-radius: 6px; }
+.fig figcaption { font-size: 12px; color: var(--muted); margin-top: 9px; }
+
+/* Flow: free placement on the 1840px design grid (x / w in design px) */
+.flow { display: grid; align-items: start; }
+.flow > * { grid-area: 1 / 1; margin-left: calc(var(--x) / 1840 * 100%); width: calc(var(--w) / 1840 * 100%); margin-top: calc(var(--y, 0) / 1840 * 100%); }
+.flow--clip { overflow: hidden; }
+.strip__cap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: 16px; font-size: 12px; color: var(--muted); }
+.strip__cap span:first-child { grid-column: 1 / 4; }
+.strip__text { grid-column: 4 / 10; color: var(--ink); }
+.strip__cap span:last-child { grid-column: 10 / 13; text-align: right; }
 .row {
   display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap);
   border-top: 1px solid var(--line); padding-top: 24px;
@@ -101,7 +112,11 @@ h2 { font-size: clamp(20px, 1.35vw, 26px); font-weight: 500; line-height: 1.25; 
   .meta { width: 100%; }
   .row { display: block; }
   .row .body { margin-top: 20px; }
-  .media--center { width: 100%; }
+  .flow { gap: 24px; }
+  .flow > * { grid-area: auto; margin: 0; width: 100%; }
+  .flow--clip { grid-auto-flow: column; grid-auto-columns: 80%; overflow-x: auto; }
+  .strip__cap { display: flex; justify-content: space-between; gap: 12px; }
+  .strip__text { display: none; }
   .others__grid { grid-template-columns: 1fr; }
   .hero img { height: auto; }
 }
